@@ -1,0 +1,28 @@
+- page_title(t('orders.show'))
+%h2
+  = yield :title
+%table.results
+  %tr.even
+    %th= t('businesses.name') + ":"
+    %td= link_to @order.contact.business.name, business_path(@order.contact.business)
+  %tr.even
+    %th= t('contacts.name') + ":"
+    %td= link_to @order.contact.name, contact_path(@order.contact)
+  %tr.even
+    %th= t('orders.number') + ":"
+    %td= @order.number
+  %tr.even
+    %th= t('orders.urgent') + ":"
+    %td= @order.urgent
+  %tr.even
+    %th= t('orders.type') + ":"
+    %td= @order.type.name
+  %tr.even
+    %th= t('orders.entered') + ":"
+    %td= @order.created_at.to_s(:mm_dd_yy)
+  %tr.even
+    %th= t('orders.due') + ":"
+    %td= @order.due.to_s(:mm_dd_yy) rescue "N/A"  
+  
+  
+- button_2(t('orders.edit'), edit_order_path(@order))

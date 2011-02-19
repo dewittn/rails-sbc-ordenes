@@ -1,0 +1,19 @@
+- page_title(t('orders.edit'))
+%p
+.results.center-text
+  %h2= yield :title
+  = error_messages_for :order
+  - form_for @order do |f|
+    %p
+      = f.label :number, t('orders.number')
+      = f.text_field :number
+      = f.label :urgent, t('orders.urgent')
+      = f.check_box :urgent
+    %p
+      = f.label :type_id, t('orders.type')
+      = f.select :type_id, @types
+      = f.label :date, t('orders.due')
+      = f.date_select :due
+    %p
+      = f.submit t('forms.submit'), :disable_with => t('forms.submiting')
+- button_2(t('navagation.back'),order_path(@order))

@@ -1,0 +1,13 @@
+- page_title(t('contacts.edit'))
+%h2
+  = yield :title
+= error_messages_for :contact
+- form_for @contact do |f|
+  %p
+    = f.label :name, t('contacts.name')
+    = f.text_field :name
+  %p
+    = f.label :tel, t('contacts.phone')
+    = f.text_field :tel
+  %p= f.submit t('forms.submit'), :disable_with => ('forms.submitting')
+-button_2(t('navigation.back'),contact_path(@contact))

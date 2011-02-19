@@ -2,4 +2,35 @@
 # See http://github.com/svenfuchs/rails-i18n/tree/master/rails%2Flocale for starting points.
 
 en:
-  hello: "Hello world"
+  application:
+    home: "Home"
+  businesses:
+    index: "Businesses"
+    new: "New Business"
+    create: "Create"
+    show: "Business details"
+    name: "Business Name"
+    address: "Address"
+    contacts: "Contacts"
+  contacts:
+    new: "New Contact"
+    show: "Contact info for "
+    edit: "Edit Contact"
+    name: "Name"
+    phone: "Phone"
+  orders:
+    show: "Order details"
+    new: "New Order"
+    edit: "Edit Order"
+    recent: "Recent orders"
+    all: "All orders"
+    number: "Number"
+    entered: "Entered"
+    due: "Due"
+    type: "Type"
+    urgent: "Urgent"
+  forms:
+    submit: "Submit"
+    submitting: "Submitting..."
+  navigation:
+    back: "Back"

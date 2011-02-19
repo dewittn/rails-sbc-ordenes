@@ -1,0 +1,11 @@
+- page_title("Types")
+%h2= yield :title
+%table.results
+  %tr.title
+    %th Name
+    %th Edit
+  - @types.each do |type|
+    %tr{ :class => cycle(:odd, :even) }
+      %td= link_to type.name,type_path(type)
+      %td= link_to "Edit",edit_type_path(type)
+- button_2("New type",new_type_path)

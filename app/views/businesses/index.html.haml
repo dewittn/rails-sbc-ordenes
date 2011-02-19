@@ -1,0 +1,20 @@
+- page_title(t('businesses.index'))
+.search
+  %h1= yield :title
+  = render :partial => 'letters'
+%h3= t('orders.recent')
+%table.results
+  %tr.title
+    %th= t('orders.number')
+    %th= t('contacts.name')
+    %th= t('contacts.phone')
+    %th= t('orders.entered')
+    %th= t('orders.due')
+  - @orders.each do |order|
+    %tr{ :class => cycle(:odd, :even) }
+      %td= link_to order.number, order_path(order)
+      %td= link_to order.contact.name, contact_path(order.contact)
+      %td= order.contact.tel
+      %td= order.created_at.to_s(:mm_dd_yy)
+      %td= order.due.to_s(:mm_dd_yy) rescue "N/A"
+- button_2(t('businesses.new'),new_business_path)

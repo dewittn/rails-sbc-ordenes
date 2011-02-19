@@ -1,0 +1,10 @@
+- page_title(t('businesses.new'))
+%h2
+  = yield :title
+= error_messages_for :business
+- form_for @business do |f|
+  = f.label :name
+  = f.text_field :name
+  = f.label :address
+  = f.text_field :address
+  = f.submit

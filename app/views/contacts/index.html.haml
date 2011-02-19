@@ -1,0 +1,8 @@
+- page_title(t('contact.index'))
+%h2
+  = yield :title
+%table.results
+  - @contacts.each do |contact|
+    %tr
+      %td= link_to contact.name, contact_path(contact)
+- button_2("New",new_business_contact_path(params[:id]))
