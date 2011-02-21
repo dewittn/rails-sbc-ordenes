@@ -3,9 +3,9 @@ development:
     page_title: Welcome
 
 test:
-    app_title: Hilos
+    app_title: Ordenes
     page_title: Welcome
   
 production:
-    app_title: Hilos
+    app_title: Ordenes
     page_title: Welcome
