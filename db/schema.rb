@@ -9,7 +9,7 @@
 #
 # It's strongly recommended to check this file into your version control system.
 
-ActiveRecord::Schema.define(:version => 20110201000702) do
+ActiveRecord::Schema.define(:version => 20110307192259) do
 
   create_table "businesses", :force => true do |t|
     t.string   "name"
@@ -36,6 +36,12 @@ ActiveRecord::Schema.define(:version => 20110201000702) do
     t.integer  "contact_id"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.string   "image_file_name"
+    t.string   "image_content_type"
+    t.integer  "image_file_size"
+    t.string   "design_file_name"
+    t.string   "design_content_type"
+    t.integer  "design_file_size"
   end
 
   create_table "types", :force => true do |t|

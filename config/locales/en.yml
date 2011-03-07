@@ -27,6 +27,7 @@ en:
     number: "Number"
     entered: "Entered"
     due: "Due"
+    notes: "Notes"
     type: "Type"
     urgent: "Urgent"
   forms:

@@ -15,5 +15,15 @@
       = f.label :date, t('orders.due')
       = f.date_select :due
     %p
+      = f.label :image, "Order image"
+      = f.file_field :image
+    %p
+      = f.label :design, "Design file"
+      = f.file_field :design
+    %p
+      = f.label :notes, t('orders.notes')
+    %p
+      = f.text_area :notes
+    %p
       = f.submit t('forms.submit'), :disable_with => t('forms.submiting')
 - button_2(t('navigation.back'),business_path(@contact.business))

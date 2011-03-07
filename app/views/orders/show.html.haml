@@ -23,6 +23,8 @@
   %tr.even
     %th= t('orders.due') + ":"
     %td= @order.due.to_s(:mm_dd_yy) rescue "N/A"  
-  
-  
+- if @order.image.exists?
+  = image_tag @order.image.url(:medium)
+- if @order.design.exists?
+  = link_to "Design file", @order.design.url
 - button_2(t('orders.edit'), edit_order_path(@order))

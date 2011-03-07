@@ -27,6 +27,7 @@ es:
     number: "Numero"
     entered: "Entró"
     due: "Por"
+    notes: "Notas"
     type: "Tipo"
     urgent: "Urgente"
   forms:
