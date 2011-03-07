@@ -3,7 +3,7 @@
 .results.center-text
   %h2= yield :title
   = error_messages_for :order
-  - form_for @order, :url => contact_orders_path do |f|
+  - form_for @order,:html => { :multipart => true }, :url => contact_orders_path do |f|
     %p
       = f.label :number, t('orders.number')
       = f.text_field :number
