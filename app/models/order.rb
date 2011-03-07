@@ -15,6 +15,6 @@ class Order < ActiveRecord::Base
                     :path => ":rails_root/public/system/:attachment/:id/:style/:basename.:extension"
   
   def generate_number
-    number.nil? ? self.number = [*6000..7000].sample #Random.new.rand(6000..7000) : nil
+    number.nil? ? self.number = [*6000..7000].sample :nil #Random.new.rand(6000..7000) : nil
   end
 end
