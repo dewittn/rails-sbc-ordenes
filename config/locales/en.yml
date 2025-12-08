@@ -1,5 +1,4 @@
-# Sample localization file for English. Add more files in this directory for other locales.
-# See http://github.com/svenfuchs/rails-i18n/tree/master/rails%2Flocale for starting points.
+# English locale file for Ordenes application
 
 en:
   application:
@@ -35,3 +34,8 @@ en:
     submitting: "Submitting..."
   navigation:
     back: "Back"
+  types:
+    index: "Types"
+    new: "New Type"
+    edit: "Edit Type"
+    name: "Name"

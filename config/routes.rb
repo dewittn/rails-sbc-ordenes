@@ -1,11 +1,15 @@
-ActionController::Routing::Routes.draw do |map|  
-  map.resources :letters#, :only => :show
-  map.resources :types
-  map.resources :businesses do |businesses|
-   businesses.resources :contacts, :shallow => true
-   businesses.resources :orders, :shallow => true
-  end
-  map.resources :contacts, :has_many => :orders
+Rails.application.routes.draw do
+  resources :letters, only: [:index, :show]
+  resources :types
 
-  map.root :controller => "businesses"
+  resources :businesses do
+    resources :contacts, shallow: true
+    resources :orders, shallow: true
+  end
+
+  resources :contacts do
+    resources :orders
+  end
+
+  root 'businesses#index'
 end

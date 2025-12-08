@@ -1,11 +1,11 @@
 development:
-    app_title: Ordenes
-    page_title: Welcome
+  app_title: "Ordenes - "
+  page_title: "Sistema de Ordenes"
 
 test:
-    app_title: Ordenes
-    page_title: Welcome
-  
+  app_title: "Ordenes - "
+  page_title: "Sistema de Ordenes"
+
 production:
-    app_title: Ordenes
-    page_title: Welcome
+  app_title: "Ordenes - "
+  page_title: "Sistema de Ordenes"
