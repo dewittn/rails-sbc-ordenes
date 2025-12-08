@@ -1,7 +1,7 @@
 class Business < ActiveRecord::Base
-  has_many :contacts
-  has_many :orders, :through => :contacts
-  
-  validates_presence_of :name, :address
-  validates_uniqueness_of :name, :on => :create, :message => "must be unique"
+  has_many :contacts, dependent: :destroy
+  has_many :orders, through: :contacts
+
+  validates :name, presence: true, uniqueness: { message: "must be unique" }
+  validates :address, presence: true
 end

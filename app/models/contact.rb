@@ -1,7 +1,8 @@
 class Contact < ActiveRecord::Base
   belongs_to :business
-  has_many :orders
-  validates_presence_of :name, :on => :create, :message => "can't be blank"
-  
+  has_many :orders, dependent: :destroy
+
+  validates :name, presence: { message: "can't be blank" }
+
   accepts_nested_attributes_for :orders
 end

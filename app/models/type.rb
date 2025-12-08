@@ -1,3 +1,8 @@
 class Type < ActiveRecord::Base
-  validates_presence_of :name, :on => :create, :message => "can't be blank"
+  # 'Type' is reserved for STI in Rails, disable it
+  self.inheritance_column = :_type_disabled
+
+  has_many :orders
+
+  validates :name, presence: { message: "can't be blank" }
 end
