@@ -1,5 +1,5 @@
 - page_title "#{t('businesses.index')} - #{@letter.char}"
-= render :partial => 'businesses/letters'
+= render partial: 'businesses/letters', locals: { letters: Letter.all }
 %h1= yield :title
-= render @letter.businesses
+= render @businesses
 .clear

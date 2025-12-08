@@ -1,0 +1,5 @@
+- page_title(t('businesses.index'))
+%h1= yield :title
+%p.letters
+  - Letter.all.each do |letter|
+    = link_to letter.char, letter

@@ -16,13 +16,13 @@
     %td= @order.urgent
   %tr.even
     %th= t('orders.type') + ":"
-    %td= @order.type.name
+    %td= @order.type.try(:name)
   %tr.even
     %th= t('orders.entered') + ":"
     %td= @order.created_at.to_s(:mm_dd_yy)
   %tr.even
     %th= t('orders.due') + ":"
-    %td= @order.due.to_s(:mm_dd_yy) rescue "N/A"  
+    %td= @order.due.try(:to_s, :mm_dd_yy) || "N/A"
 - if @order.image.exists?
   = image_tag @order.image.url(:medium)
 - if @order.design.exists?

@@ -1,9 +1,9 @@
-- page_title(t('orders.new') +" #{@contact.name} of #{@contact.business.name}")
+- page_title(t('orders.new') + " #{@contact.name} of #{@contact.business.name}")
 %p
 .results.center-text
   %h2= yield :title
   = error_messages_for :order
-  - form_for @order,:html => { :multipart => true }, :url => contact_orders_path do |f|
+  = form_for @order, html: { multipart: true }, url: contact_orders_path(@contact) do |f|
     %p
       = f.label :number, t('orders.number')
       = f.text_field :number
@@ -25,5 +25,5 @@
     %p
       = f.text_area :notes
     %p
-      = f.submit t('forms.submit'), :disable_with => t('forms.submiting')
-- button_2(t('navigation.back'),business_path(@contact.business))
+      = f.submit t('forms.submit'), data: { disable_with: t('forms.submitting') }
+- button_2(t('navigation.back'), business_path(@contact.business))

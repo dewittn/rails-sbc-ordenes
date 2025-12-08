@@ -1,9 +1,9 @@
-- page_title("New Type")
+- page_title(t('types.new'))
 %h2= yield :title
 = error_messages_for :type
-- form_for @type do |f|
+= form_for @type do |f|
   %p
-    = f.label :name, "Name"
+    = f.label :name, t('types.name')
     = f.text_field :name
   %p
-    = f.submit "Submit", :disable_with => 'Submiting...'
+    = f.submit t('forms.submit'), data: { disable_with: t('forms.submitting') }

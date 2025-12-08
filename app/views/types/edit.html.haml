@@ -1,10 +1,10 @@
-- page_title("Edit Type")
+- page_title(t('types.edit'))
 %h2= yield :title
 = error_messages_for :type
-- form_for @type do |f|
+= form_for @type do |f|
   %p
-    = f.label :name, "Name"
+    = f.label :name, t('types.name')
     = f.text_field :name
   %p
-    = f.submit "Save", :disable_with => 'Submiting...'
-- button_2("Delete",type_path(@type), :method => :delete)
+    = f.submit t('forms.submit'), data: { disable_with: t('forms.submitting') }
+- button_2("Delete", type_path(@type), method: :delete, data: { confirm: 'Are you sure?' })

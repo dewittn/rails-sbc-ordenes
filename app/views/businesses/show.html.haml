@@ -1,12 +1,12 @@
 - page_title(t('businesses.show'))
 .search
-  = render :partial => 'letters'
+  = render partial: 'letters'
   %h1= yield :title
 %p= "#{t('businesses.name')}: #{@business.name}"
 %p= "#{t('businesses.address')}: #{@business.address}"
-%h3 
+%h3
   = t('orders.recent')
-  = link_to t('orders.all'),business_orders_path(@business)
+  = link_to t('orders.all'), business_orders_path(@business)
 %table.results
   %tr.title
     %th= t('orders.number')
@@ -17,22 +17,22 @@
     %th= t('orders.entered')
     %th= t('orders.due')
   - @orders.each do |order|
-    %tr{ :class => cycle(:odd, :even) }
+    %tr{class: cycle(:odd, :even)}
       %td= link_to order.number, order_path(order)
-      %td= order.type.name if order.type
+      %td= order.type.try(:name)
       %td= order.urgent
       %td= link_to order.contact.name, contact_path(order.contact)
       %td= order.contact.tel
       %td= order.created_at.to_s(:mm_dd_yy)
-      %td= order.due.to_s(:mm_dd_yy) rescue "N/A"
+      %td= order.due.try(:to_s, :mm_dd_yy) || "N/A"
 %h3= t('businesses.contacts')
 %table.results
   %tr.title
     %th= t('contacts.name')
     %th
   - @business.contacts.each do |contact|
-    %tr{ :class => cycle(:odd, :even) }
+    %tr{class: cycle(:odd, :even)}
       %td= link_to contact.name, contact_path(contact)
       %td= link_to t('orders.new'), new_contact_order_path(contact)
-      
-- button_2(t('contacts.new'),new_business_contact_path(@business))
+
+- button_2(t('contacts.new'), new_business_contact_path(@business))

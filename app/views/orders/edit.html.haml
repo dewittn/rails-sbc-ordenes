@@ -3,7 +3,7 @@
 .results.center-text
   %h2= yield :title
   = error_messages_for :order
-  - form_for @order,:html => { :multipart => true } do |f|
+  = form_for @order, html: { multipart: true } do |f|
     %p
       = f.label :number, t('orders.number')
       = f.text_field :number
@@ -25,5 +25,5 @@
     %p
       = f.text_area :notes
     %p
-      = f.submit t('forms.submit'), :disable_with => t('forms.submiting')
-- button_2(t('navagation.back'),order_path(@order))
+      = f.submit t('forms.submit'), data: { disable_with: t('forms.submitting') }
+- button_2(t('navigation.back'), order_path(@order))

@@ -1,21 +1,21 @@
 - app_title
 !!!
-%html{ "xml:lang" => "es", :lang => "es", :xmlns => "http://www.w3.org/1999/xhtml" }
+%html{lang: "es"}
   %head
-    %meta{ :content => "text/html;charset=UTF-8", "http-equiv" => "content-type" }
+    %meta{charset: "UTF-8"}
+    %meta{name: "viewport", content: "width=device-width, initial-scale=1"}
     %title
-      = yield :app_title
-      = yield(:title) || defualt_title
-    = stylesheet_link_tag('application')
+      = yield(:app_title)
+      = yield(:title) || default_title
+    = stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track' => true
+    = javascript_include_tag 'application', 'data-turbolinks-track' => true
+    = csrf_meta_tags
     = yield :stylesheets
-    = javascript_include_tag(:defaults, :unobtrusive, :cache => "all_with_unobtrusive")
-    = javascript_include_tag :coto_solutions
     = yield :javascripts
   %body
     .wrapper
       - create_top_links("types")
-      -# create_logout
-      = render :partial => 'application/top_links'
+      = render partial: 'shared/top_links'
       #notice= flash[:notice]
       #error= flash[:error]
       = yield
@@ -23,8 +23,11 @@
       %table
         %tr
           = yield :button1
-          %td= link_to("<div class='three'><center>#{t('application.home')}</center></div>", root_path)
+          %td
+            = link_to root_path do
+              .three
+                %center= t('application.home')
           = yield :button2
       .push
     .footer
-      = render :partial => 'application/footer'
+      = render partial: 'shared/footer'

@@ -18,9 +18,9 @@
     %th= t('orders.entered')
     %th= t('orders.due')
   - @orders.each do |order|
-    %tr{ :class => cycle(:odd, :even) }
+    %tr{class: cycle(:odd, :even)}
       %td= link_to order.number, order_path(order)
       %td= order.created_at.to_s(:mm_dd_yy)
-      %td= order.due.to_s(:mm_dd_yy) rescue "N/A"
-- button_1(t('orders.new'),new_contact_order_path(@contact))
-- button_2(t('contacts.edit'),edit_contact_path(@contact))
+      %td= order.due.try(:to_s, :mm_dd_yy) || "N/A"
+- button_1(t('orders.new'), new_contact_order_path(@contact))
+- button_2(t('contacts.edit'), edit_contact_path(@contact))
