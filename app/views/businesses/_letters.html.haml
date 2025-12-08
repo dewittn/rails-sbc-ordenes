@@ -1,3 +1,4 @@
+- letters_list = defined?(letters) ? letters : @letters
 %p.letters
-  - @letters.each do |letter|
+  - letters_list.each do |letter|
     = link_to_unless params[:id] == letter.char.downcase, letter.char, letter_path(letter.to_param)
