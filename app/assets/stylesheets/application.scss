@@ -1,0 +1,280 @@
+/*
+ * This is a manifest file that'll be compiled into application.css, which will include all the files
+ * listed below.
+ *
+ * Any CSS and SCSS file within this directory, lib/assets/stylesheets, vendor/assets/stylesheets,
+ * or any plugin's vendor/assets/stylesheets directory can be referenced here using a relative path.
+ *
+ * You're free to add application-wide styles to this file and they'll appear at the bottom of the
+ * compiled file so the styles you add here take precedence over styles defined in any styles
+ * defined in the other CSS/SCSS files in this directory. It is generally better to create a new
+ * file per style scope.
+ *
+ *= require_tree .
+ *= require_self
+ */
+
+// Variables
+$primary-bg: #c3d9ff;
+$border-color: navy;
+$title-bg: black;
+$title-color: white;
+$error-color: red;
+$success-color: green;
+
+// Base styles
+html {
+  height: 99%;
+}
+
+body {
+  height: 99%;
+  background-color: white;
+  color: #333333;
+  background-image: image-url('SBC.jpg');
+  background-attachment: fixed;
+  background-position: top;
+  background-repeat: no-repeat;
+  font-family: verdana, arial, helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+p, ol, ul, td {
+  font-family: verdana, arial, helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+// Links
+a {
+  color: black;
+
+  &:visited {
+    color: #666666;
+  }
+
+  &:hover {
+    color: white;
+    background-color: black;
+  }
+}
+
+// Layout
+.wrapper {
+  min-height: 100%;
+  height: auto !important;
+  height: 100%;
+  margin: 0 auto -20px;
+}
+
+.footer {
+  background-color: $primary-bg;
+  border: $border-color 1px solid;
+  padding: 2px;
+  text-align: center;
+  width: auto;
+
+  .push {
+    height: 20px;
+  }
+}
+
+// Components
+.show-item {
+  background-color: $primary-bg;
+  border: $border-color 1px solid;
+
+  tr {
+    color: black;
+    background-color: $primary-bg;
+  }
+}
+
+.results {
+  background-color: white;
+  border: $border-color 1px solid;
+  border-spacing: 0px;
+  padding: 5px;
+
+  tr th {
+    color: $title-color;
+    background-color: $title-bg;
+  }
+}
+
+.timeline {
+  background-color: white;
+  border: $border-color 1px solid;
+}
+
+#top-bar {
+  background-color: $primary-bg;
+  border: $border-color 1px solid;
+  padding: 2px;
+  text-align: center;
+}
+
+.top-links {
+  background-color: $primary-bg;
+  border: $border-color 1px solid;
+  padding: 2px;
+  text-align: center;
+}
+
+#por_sacar {
+  background-color: $primary-bg;
+  border: $border-color 1px solid;
+}
+
+.pagination a {
+  background-color: $primary-bg;
+  border: $border-color 1px solid;
+
+  &:hover, &:active {
+    color: black;
+    background-color: white;
+  }
+}
+
+.three {
+  background-color: $primary-bg;
+  border: $border-color 1px solid;
+  float: left;
+  font-weight: bold;
+  width: 113px;
+  height: 25px;
+
+  &:hover {
+    color: black;
+    background-color: white;
+  }
+}
+
+// Table rows
+.title {
+  color: $title-color;
+  background-color: $title-bg;
+  font-style: italic;
+  text-align: center;
+
+  th {
+    padding: 10px;
+  }
+}
+
+.even {
+  color: black;
+  background-color: $primary-bg;
+  text-align: center;
+
+  td {
+    padding: 5px;
+  }
+}
+
+.odd {
+  color: black;
+  background-color: white;
+  text-align: center;
+
+  td {
+    padding: 5px;
+  }
+}
+
+// Utility classes
+.float-left {
+  float: left;
+}
+
+.float-right {
+  float: right;
+}
+
+.center-text {
+  width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.clear {
+  clear: both;
+}
+
+// Notifications
+#error {
+  color: white;
+  background-color: $error-color;
+  font-weight: bold;
+}
+
+#notice {
+  color: $success-color;
+}
+
+#busy {
+  font-weight: bold;
+  color: black;
+  background-color: $primary-bg;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.2em 10em 0.2em 0.2em;
+}
+
+#top-search {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+}
+
+// Forms
+pre {
+  background-color: #eeeeee;
+  padding: 10px;
+  font-size: 11px;
+}
+
+.field_with_errors {
+  padding: 2px;
+  background-color: $error-color;
+  display: table;
+}
+
+#error_explanation {
+  width: 400px;
+  border: 2px solid $error-color;
+  padding: 7px;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  background-color: #f0f0f0;
+
+  h2 {
+    text-align: left;
+    font-weight: bold;
+    padding: 5px 5px 5px 15px;
+    font-size: 12px;
+    margin: -7px;
+    background-color: #cc0000;
+    color: white;
+  }
+
+  p {
+    color: #333333;
+    margin-bottom: 0;
+    padding: 5px;
+  }
+
+  ul li {
+    font-size: 12px;
+    list-style: square;
+  }
+}
+
+// Letters navigation
+.letters {
+  a {
+    margin: 0 3px;
+  }
+}
