@@ -1,44 +1,54 @@
 class ContactsController < ApplicationController
+  before_action :set_contact, only: [:show, :edit, :update, :destroy]
+
   def index
     @contacts = Contact.all
   end
 
   def show
-    @contact = Contact.find(params[:id])
     @orders = @contact.orders
   end
 
   def new
     @business = Business.find(params[:business_id])
-    @contact = @business.contacts.new
+    @contact = @business.contacts.build
   end
 
   def create
-    @contact = Contact.new(params[:contact])
+    @contact = Contact.new(contact_params)
     if @contact.save
       flash[:notice] = "Successfully created..."
-      redirect_to(business_path(@contact.business_id))
+      redirect_to business_path(@contact.business_id)
     else
-      render :action => "new"
+      @business = Business.find(contact_params[:business_id])
+      render :new
     end
   end
 
   def edit
-    @contact = Contact.find(params[:id])
   end
 
   def update
-    @contact = Contact.find(params[:id])
-    if @contact.update_attributes(params[:contact]) 
+    if @contact.update(contact_params)
       flash[:notice] = "Successfully updated..."
-      redirect_to(contact_path(@contact))
+      redirect_to contact_path(@contact)
     else
-      render(:action => "edit")
+      render :edit
     end
   end
 
-  def delete
-    Contact.destory(params[:id])
+  def destroy
+    @contact.destroy
+    redirect_to contacts_path
   end
 
+  private
+
+  def set_contact
+    @contact = Contact.find(params[:id])
+  end
+
+  def contact_params
+    params.require(:contact).permit(:name, :tel, :business_id)
+  end
 end

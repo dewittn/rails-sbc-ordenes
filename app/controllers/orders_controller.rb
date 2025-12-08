@@ -1,48 +1,61 @@
 class OrdersController < ApplicationController
+  before_action :set_order, only: [:show, :edit, :update, :destroy]
+
   def index
     @business = Business.find(params[:business_id])
-    @orders = @business.orders.all
+    @orders = @business.orders
     @letters = Letter.all
   end
 
   def show
-    @order = Order.find(params[:id])
   end
 
   def new
     @contact = Contact.find(params[:contact_id])
-    @order = @contact.orders.new()
-    @types = Type.all.collect {|p| [ p.name, p.id ] }
+    @order = @contact.orders.build
+    @types = Type.all.map { |t| [t.name, t.id] }
   end
 
   def create
     @contact = Contact.find(params[:contact_id])
-    @order = @contact.orders.new(params[:order])
+    @order = @contact.orders.build(order_params)
     if @order.save
       flash[:notice] = "Successfully created..."
-      redirect_to(business_path(@contact.business))
+      redirect_to business_path(@contact.business)
     else
-      render :action => "new"
+      @types = Type.all.map { |t| [t.name, t.id] }
+      render :new
     end
   end
 
   def edit
-    @order = Order.find(params[:id])
     @contact = @order.contact
-    @types = Type.all.collect {|p| [ p.name, p.id ] }
+    @types = Type.all.map { |t| [t.name, t.id] }
   end
 
   def update
-    @order = Order.find(params[:id])
-    if @order.update_attributes(params[:order])
+    if @order.update(order_params)
       flash[:notice] = "Order updated.."
-      redirect_to(order_path(@order))
+      redirect_to order_path(@order)
     else
-      render :action => "edit"
+      @contact = @order.contact
+      @types = Type.all.map { |t| [t.name, t.id] }
+      render :edit
     end
   end
 
-  def delete
+  def destroy
+    @order.destroy
+    redirect_to orders_path
   end
 
+  private
+
+  def set_order
+    @order = Order.find(params[:id])
+  end
+
+  def order_params
+    params.require(:order).permit(:number, :urgent, :due, :type_id, :notes, :image, :design)
+  end
 end
