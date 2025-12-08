@@ -1,15 +1,11 @@
 class CreateContacts < ActiveRecord::Migration
-  def self.up
+  def change
     create_table :contacts do |t|
       t.string :name
       t.string :tel
-      t.references :business
-      
-      t.timestamps
-    end
-  end
+      t.references :business, index: true, foreign_key: true
 
-  def self.down
-    drop_table :contacts
+      t.timestamps null: false
+    end
   end
 end

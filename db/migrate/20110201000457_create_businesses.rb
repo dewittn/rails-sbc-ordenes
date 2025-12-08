@@ -1,14 +1,12 @@
 class CreateBusinesses < ActiveRecord::Migration
-  def self.up
+  def change
     create_table :businesses do |t|
       t.string :name
       t.string :address
-      
-      t.timestamps
-    end
-  end
 
-  def self.down
-    drop_table :businesses
+      t.timestamps null: false
+    end
+
+    add_index :businesses, :name, unique: true
   end
 end
