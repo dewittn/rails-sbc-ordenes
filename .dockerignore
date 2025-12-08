@@ -1,0 +1,16 @@
+.git
+.gitignore
+README.md
+log/*
+tmp/*
+*.swp
+*.swo
+.bundle
+.env
+.env.*
+!.env.example
+coverage/
+spec/
+test/
+docker-compose*.yml
+Dockerfile*
