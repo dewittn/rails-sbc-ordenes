@@ -33,3 +33,7 @@
 # Ignore OS files
 .DS_Store
 Thumbs.db
+
+# Seed data directory (keep .gitkeep)
+/data/*
+!/data/.gitkeep
